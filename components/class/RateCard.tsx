@@ -1,4 +1,20 @@
-import { Card, CardHeader, Avatar, CardContent, Typography, Rating } from '@mui/material';
+import styles from '@/styles/Cards.module.css';
+
+function Stars({ value }: { value: number }) {
+  const pct = Math.max(0, Math.min(100, (value / 5) * 100));
+  return (
+    <span className={styles.stars} role="img" aria-label={`評分 ${value} / 5`} style={{ position: 'relative' }}>
+      <span className={styles.starEmpty} aria-hidden="true">★★★★★</span>
+      <span
+        className={styles.starFull}
+        aria-hidden="true"
+        style={{ position: 'absolute', left: 0, top: 0, overflow: 'hidden', width: `${pct}%`, whiteSpace: 'nowrap' }}
+      >
+        ★★★★★
+      </span>
+    </span>
+  );
+}
 
 class RateCard {
   private avatar: string = '';
@@ -10,7 +26,7 @@ class RateCard {
   constructor() { this.id = RateCard.id++; }
   public setAvatar(avatar: string): RateCard {
     this.avatar = avatar;
-    return this
+    return this;
   }
   public setName(name: string): RateCard {
     this.name = name;
@@ -24,19 +40,19 @@ class RateCard {
     this.rates = rates;
     return this;
   }
-  public toJsx() {
+  public toJsx(key?: string) {
     return (
-      <Card sx={{ width: 345, mx: 3 }} key={`${this.name}-rates-${this.id}`}>
-        <CardHeader
-          avatar={<Avatar src={this.avatar} />}
-          title={this.name}
-        />
-        <CardContent>
-          <Rating name="read-only" value={this.rates} precision={0.1} readOnly />
-          <Typography>{this.comment}</Typography>
-        </CardContent>
-      </Card>
-    )
+      <div className={styles.card} style={{ width: 345, maxWidth: '100%', flexShrink: 0 }} key={key ?? `${this.name}-rates-${this.id}`}>
+        <div className={styles.cardHeader}>
+          <img className={styles.avatar} src={this.avatar} alt={this.name} />
+          <span>{this.name}</span>
+        </div>
+        <div className={styles.cardContent}>
+          <Stars value={this.rates} />
+          <p style={{ margin: '6px 0 0' }}>{this.comment}</p>
+        </div>
+      </div>
+    );
   }
 }
 

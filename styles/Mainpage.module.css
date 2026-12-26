@@ -75,6 +75,33 @@
   justify-content: center;
 }
 
+.splitRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.inviteButtons {
+  flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .splitRow {
+    grid-template-columns: 1fr;
+  }
+
+  .splitRowReverseMobile {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .inviteButtons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
 .hr {
   margin: 0 auto 50px;
 }

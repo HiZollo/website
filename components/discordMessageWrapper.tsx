@@ -1,53 +1,45 @@
-const {
-  DiscordMessages,
-  DiscordOptionsContext,
-  DiscordDefaultOptions,
-} = require('@discord-message-components/react');
-import '@discord-message-components/react/styles';
+'use client';
 
-import hizolloAvatar from '@/avatars/hizollo.png';
-import acAvatar from '@/avatars/ac.png';
-import zolloAvatar from '@/avatars/zollo.png';
-import chocomintAvatar from '@/avatars/chocomint.png';
-import weeeeeee from '@/avatars/weeeeeee.png';
+import type { ReactNode } from 'react';
+import { DiscordMessages, DiscordOptionsProvider } from '@/components/discord';
 
-interface DiscordMessageWrapperProps {
-  children?: React.ReactNode
-}
+import hizolloAvatar from '@/public/avatars/hizollo.png';
+import acAvatar from '@/public/avatars/ac.png';
+import zolloAvatar from '@/public/avatars/zollo.png';
+import chocomintAvatar from '@/public/avatars/chocomint.png';
 
 const discordOptions = {
-	...DiscordDefaultOptions,
-	profiles: {
-		hizollo: {
-			author: 'Junior HiZollo',
-			avatar: hizolloAvatar.src,
-      roleColor: "#E3D547",
-      bot: true
-		},
+  profiles: {
+    hizollo: {
+      author: 'Junior HiZollo',
+      avatar: hizolloAvatar.src,
+      roleColor: '#E3D547',
+      bot: true,
+    },
     ac: {
       author: 'AC0xRPFS001',
       avatar: acAvatar.src,
-      roleColor: "#657C89"
+      roleColor: '#657C89',
     },
     zollo: {
       author: 'Zollo757347',
       avatar: zolloAvatar.src,
-      roleColor: "#65C87A"
+      roleColor: '#65C87A',
     },
     chocomint: {
       author: 'chocomint',
       avatar: chocomintAvatar.src,
-      roleColor: "#E3F0F7"
-    }
-	},
-}
+      roleColor: '#E3F0F7',
+    },
+  },
+};
 
-export function DiscordMessageWrapper(props: DiscordMessageWrapperProps) {
+export function DiscordMessageWrapper({ children }: { children?: ReactNode }) {
   return (
-    <DiscordOptionsContext.Provider value={discordOptions}>
+    <DiscordOptionsProvider value={discordOptions}>
       <DiscordMessages>
-        {props.children}
+        {children}
       </DiscordMessages>
-    </DiscordOptionsContext.Provider>
-  )
+    </DiscordOptionsProvider>
+  );
 }

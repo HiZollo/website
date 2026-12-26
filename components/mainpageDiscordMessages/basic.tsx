@@ -1,8 +1,7 @@
+'use client';
+
 import { DiscordMessageWrapper } from '@/components/discordMessageWrapper';
-const {
-  DiscordMessage,
-  DiscordMention
-} = require('@discord-message-components/react');
+import { DiscordMessage, DiscordMention } from '@/components/discord';
 
 export function BasicFunction() {
   return (

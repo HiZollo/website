@@ -1,0 +1,142 @@
+.card {
+  background: #ffffff;
+  color: #1f2328;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.2s ease;
+}
+
+.cardHover:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 8px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cardMedia {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.cardContent {
+  padding: 12px 16px 16px;
+  line-height: 1.5;
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.cardSubtitle {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.cardBody {
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+
+.cardMeta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.starFull {
+  color: #faaf00;
+}
+
+.starEmpty {
+  color: rgba(0, 0, 0, 0.26);
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #5484fa;
+  color: #fff;
+  height: 50px;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0 24px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.primaryButton:hover {
+  color: #fff;
+  filter: brightness(1.1);
+}
+
+@media (max-width: 900px) {
+  .primaryButton {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.33);
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #fff;
+}
+
+.tabActive {
+  color: #fff;
+  border-bottom-color: #94b4fa;
+}

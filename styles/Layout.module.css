@@ -1,0 +1,252 @@
+.header {
+  background-color: black;
+  height: 70px;
+  line-height: 70px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+  padding: 5px 25px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 100;
+}
+
+.wordmarkLarge {
+  width: 300px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.wordmarkSmall {
+  width: 200px;
+  height: 100%;
+  display: none;
+  align-items: center;
+}
+
+.wordmarkLarge a,
+.wordmarkSmall a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  line-height: 0;
+}
+
+.wordmarkLarge img,
+.wordmarkSmall img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.spacer {
+  flex: 1 1 0;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.mobileNav {
+  display: none;
+  align-items: center;
+}
+
+.navTrigger {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 6px;
+  font-family: inherit;
+  line-height: 70px;
+}
+
+.navTrigger:hover,
+.dropdown:hover .navTrigger {
+  color: #94B4FA;
+}
+
+.dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dropdownPanel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 2px;
+  z-index: 200;
+}
+
+.dropdownMenu {
+  width: max-content;
+  background: #1e1f22;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 6px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  line-height: 1.5;
+}
+
+.dropdownItem {
+  display: block;
+  padding: 8px 16px;
+  color: white;
+  font-size: 15px;
+  white-space: nowrap;
+  text-align: left;
+  text-decoration: none;
+}
+
+.dropdownItem:hover {
+  background: rgba(148, 180, 250, 0.18);
+  color: #94B4FA;
+  animation: none;
+}
+
+.menuButton {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 299;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 250px;
+  background: #1e1f22;
+  color: white;
+  z-index: 300;
+  padding: 16px 0;
+  overflow-y: auto;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+}
+
+.drawerItem,
+.drawerGroupButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.drawerItem:hover,
+.drawerGroupButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #94B4FA;
+  animation: none;
+}
+
+.drawerSubItem {
+  padding-left: 36px;
+  font-size: 15px;
+}
+
+/* Matches original MUI Grid gap={{ xs: 5, sm: 10, md: 20, lg: 30 }} (8px unit) */
+.footerColumns {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  text-align: left;
+  padding: 40px 0;
+  gap: 240px;
+  width: 90vw;
+}
+
+.footerTitle {
+  font-size: 24px;
+}
+
+@media (max-width: 1199px) {
+  .footerColumns {
+    gap: 160px;
+  }
+}
+
+@media (max-width: 899px) {
+  .footerColumns {
+    gap: 80px;
+  }
+}
+
+@media (max-width: 819px) and (min-width: 716px) {
+  .wordmarkLarge {
+    display: none;
+  }
+  .wordmarkSmall {
+    display: flex;
+  }
+}
+
+@media (max-width: 715px) {
+  .desktopNav {
+    display: none;
+  }
+  .mobileNav {
+    display: flex;
+  }
+}
+
+@media (max-width: 599px) {
+  .footerColumns {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 519px) {
+  .footerColumns {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 449px) {
+  .wordmarkLarge {
+    display: none;
+  }
+  .wordmarkSmall {
+    display: flex;
+  }
+}
+
+@media (max-width: 379px) {
+  .wordmarkLarge,
+  .wordmarkSmall {
+    display: none;
+  }
+}
