@@ -94,24 +94,6 @@ a:hover {
   color: #C0C0C0;
 }
 
-.dc-mention {
-  display:inline-block;
-  cursor: pointer;
-  line-height: 20px;
-  font-family: Helvetica Arial;
-  font-size: 14px;
-  padding: 2px 1px;
-  border-radius: 4px;
-  font-weight: bold;
-  color: #5D99EA;
-  background-color: #6767FF50;
-}
-
-.dc-mention:hover {
-  color: #FFFFFF;
-  background-color: #566AEA;
-}
-
 .discord-embed-footer {
   color: white !important;
 }
@@ -140,14 +122,6 @@ footer a:hover {
 #copy {
   line-height: 30px;
   padding: 0 0 10px;
-}
-
-#tutorial-nav {
-  text-align: center;
-}
-
-#tutorial-nav a {
-  white-space: nowrap
 }
 
 .footer-link-title {
