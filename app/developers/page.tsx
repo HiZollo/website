@@ -5,6 +5,7 @@ import { getFullGuildMemberList } from '@/utils/discord/getFullGuildMemberList';
 import { resolveDiscordAvatarURL } from '@/utils/discord/resolveAvatarURL';
 import { DevProfileCard } from '@/components/profileCard/dev';
 import { ContrubutorProfileCard } from '@/components/profileCard/contributor';
+import styles from '@/styles/Cards.module.css';
 
 export const metadata: Metadata = {
   title: '開發團隊',
@@ -71,7 +72,7 @@ export default async function Devs() {
     <>
       <h1>HiZollo 開發團隊</h1>
       <p>這裡列出的是 HiZollo 開發團隊的成員。</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 24 }}>
+      <div className={styles.devGrid}>
         {data.members.map((member) => (
           <DevProfileCard
             key={member.id}
@@ -89,7 +90,7 @@ export default async function Devs() {
         <p>這裡列出的是在 HiZollo 官方伺服器中，有為 HiZollo 做出貢獻的人。</p>
         <p>他們不是開發團隊的人，但他們對 HiZollo 的發展也有著不可忽略的貢獻。</p>
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 24 }}>
+      <div className={styles.contributorGrid}>
         {contributors.ids.map((id) => (
           <ContrubutorProfileCard
             key={id}
