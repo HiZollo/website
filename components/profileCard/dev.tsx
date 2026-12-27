@@ -19,7 +19,7 @@ function DevProfileCard({ avatar, name, nicknames, content, team }: DevProfileCa
   ].filter(Boolean);
 
   return (
-    <div className={`${styles.card} ${styles.cardHover}`} style={{ maxWidth: 330, width: '100%' }}>
+    <div className={`${styles.card} ${styles.cardHover} ${styles.devCard}`}>
       <img className={styles.cardMedia} src={avatar} alt={name} />
       <div className={styles.cardContent}>
         <div className={styles.cardTitle}>{name}</div>

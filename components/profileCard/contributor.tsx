@@ -7,15 +7,18 @@ interface ContrubutorProfileCardProps {
 }
 
 function ContrubutorProfileCard({ name, nickname, avatar }: ContrubutorProfileCardProps) {
+  const showNickname = nickname && nickname !== name;
   return (
-    <div className={`${styles.card} ${styles.cardHover}`} style={{ maxWidth: 330, minWidth: 230 }}>
-      <img className={styles.cardMedia} src={avatar} alt={name} />
-      <div className={styles.cardContent}>
-        <div className={styles.cardTitle}>{name}</div>
-        <div className={styles.cardSubtitle}>{nickname || '\u200b'}</div>
-      </div>
-      <div className={styles.cardContent}>
-        身份：<ContributorBadge />
+    <div className={`${styles.card} ${styles.cardHover} ${styles.contributorCard}`}>
+      <img className={styles.contributorAvatar} src={avatar} alt={name} />
+      <div className={styles.contributorInfo}>
+        <div className={styles.contributorName} title={name}>{name}</div>
+        {showNickname && (
+          <div className={styles.contributorNickname} title={nickname}>{nickname}</div>
+        )}
+        <div className={styles.contributorMeta}>
+          <ContributorBadge />
+        </div>
       </div>
     </div>
   );
