@@ -22,7 +22,7 @@ export function HZScriptPlayground() {
   useEffect(() => {
     if (tab !== 2 || result.errorCount || !outputRef.current) return;
     try {
-      // eslint-disable-next-line no-eval
+      // eslint-disable-next-line react-hooks/unsupported-syntax
       eval(result.build.full);
     } catch (e) {
       outputRef.current.innerText = String(e);

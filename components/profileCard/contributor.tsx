@@ -1,4 +1,5 @@
 import styles from '@/styles/Cards.module.css';
+import Image from 'next/image';
 
 interface ContrubutorProfileCardProps {
   name: string;
@@ -10,7 +11,7 @@ function ContrubutorProfileCard({ name, nickname, avatar }: ContrubutorProfileCa
   const showNickname = nickname && nickname !== name;
   return (
     <div className={`${styles.card} ${styles.cardHover} ${styles.contributorCard}`}>
-      <img className={styles.contributorAvatar} src={avatar} alt={name} />
+      <Image className={styles.contributorAvatar} src={avatar} alt={name} />
       <div className={styles.contributorInfo}>
         <div className={styles.contributorName} title={name}>{name}</div>
         {showNickname && (

@@ -139,7 +139,7 @@ export function getCommandExamples(fullName: string, options?: CommandOptionEntr
   const sampleArgs = (list: CommandOptionEntry[], exampleIndex = 0): ExamplePart[] => {
     const selected: ExamplePart[] = [];
 
-    list.forEach((opt, i) => {
+    list.forEach(opt => {
       const seed = `${fullName}:${opt.name}:${opt.type}:#${exampleIndex}`;
 
       const count = opt.repeat ? 2 : 1;

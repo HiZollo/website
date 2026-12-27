@@ -1,4 +1,5 @@
 import styles from '@/styles/Cards.module.css';
+import Image from 'next/image';
 
 function Stars({ value }: { value: number }) {
   const pct = Math.max(0, Math.min(100, (value / 5) * 100));
@@ -44,7 +45,7 @@ class RateCard {
     return (
       <div className={styles.card} style={{ width: 345, maxWidth: '100%', flexShrink: 0 }} key={key ?? `${this.name}-rates-${this.id}`}>
         <div className={styles.cardHeader}>
-          <img className={styles.avatar} src={this.avatar} alt={this.name} />
+          <Image className={styles.avatar} src={this.avatar} alt={this.name} />
           <span>{this.name}</span>
         </div>
         <div className={styles.cardContent}>
