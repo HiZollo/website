@@ -107,7 +107,7 @@ function parseInline(text: string, keyPrefix: string, maps: MentionMaps): ReactN
         <span
           key={k}
           className={styles.mention}
-          style={color ? { color, backgroundColor: `color-mix(in srgb, ${color} 18%, transparent)` } : undefined}
+          style={color ? { '--mention-color': color } as React.CSSProperties : undefined}
         >
           @{name}
         </span>

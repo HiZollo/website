@@ -146,6 +146,17 @@
   background: #5865f2;
 }
 
+/* Colored role mentions */
+.mention[style*="--mention-color"] {
+  color: var(--mention-color);
+  background: color-mix(in srgb, var(--mention-color) 10%, transparent);
+}
+
+.mention[style*="--mention-color"]:hover {
+  color: var(--mention-color);
+  background: color-mix(in srgb, var(--mention-color) 30%, transparent);
+}
+
 .inlineCode {
   background: #1e1f22;
   padding: 1px 5px;
