@@ -1,97 +1,325 @@
-.slashlist-title, .helplist-title {
-  margin-top: 25px;
+.version {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffffb8;
+  padding: 0 8px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.modeSwitch {
+  display: inline-flex;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 3px;
+  gap: 2px;
+}
+
+.modeLink,
+.modeActive {
+  padding: 4px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.modeLink {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.modeLink:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modeActive {
+  color: #fff;
+  font-weight: 600;
+  background: #5484fa;
+}
+
+.intro {
+  margin: 10px 0 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.jumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 0 0 28px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.jumpLink {
+  color: #d8e2ff;
+  white-space: nowrap;
+}
+
+.jumpLink:hover {
+  color: #94b4fa;
+  text-decoration: underline;
+}
+
+.jumpSep {
+  margin: 0 8px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.section {
+  margin-bottom: 32px;
+  scroll-margin-top: 20px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
   margin-bottom: 10px;
 }
 
-.slashlist-table, .helplist-table {
+.sectionTitle {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.sectionDesc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.26);
+}
+
+.table {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.55;
 }
 
-.slashlist-table td, .helplist-table td {
-  padding: 3.5px;
+.table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(221, 221, 255, 0.85);
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 2px solid #5484fa;
+  white-space: nowrap;
 }
 
-.slashlist-header, .helplist-header {
-  border-bottom: #7777FF 3px solid;
-  font-size: 15px;
-  color: #DDDDFF;
+.table td {
+  padding: 10px 14px;
+  vertical-align: top;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.helplist-title {
-  margin-top: 25px;
-  margin-bottom: 10px;
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
 }
 
-.helplist-table {
-  width: 100%;
+.subRow {
+  background: rgba(255, 255, 255, 0.025);
 }
 
-.helplist-table td {
-  padding: 3.5px;
+.subIndent {
+  padding-left: 48px !important;
 }
 
-.helplist-table tr:first-child td:nth-child(1) {
-  width: 20%;
+.colCmd {
+  width: 22%;
+  white-space: nowrap;
 }
-.helplist-table tr:first-child td:nth-child(2) {
+
+.colAliases {
   width: 16%;
 }
-.helplist-table tr:first-child td:nth-child(3) {
-  width: 28%;
-}
-.helplist-table tr:first-child td:nth-child(4) {
-  width: 36%;
-}
 
-.slashlist-table tr:first-child td:nth-child(1) {
+.colDesc {
   width: 30%;
 }
 
-.slashlist-table tr:first-child td:nth-child(2) {
-  width: 70%;
+.colUsage {
+  width: 32%;
 }
 
-.dc-mention {
-  display:inline-block;
-  cursor: pointer;
-  line-height: 20px;
-  font-family: Helvetica Arial;
-  font-size: 14px;
-  padding: 2px 1px;
+.colSlashCmd {
+  width: 28%;
+  white-space: nowrap;
+}
+
+.colSlashDesc {
+  width: 72%;
+}
+
+.code {
+  display: inline-block;
+  padding: 1px 6px;
   border-radius: 4px;
-  font-weight: bold;
-  color: #5D71C3;
-  background-color: rgb(233, 235, 243);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  line-height: 1.35;
+  vertical-align: baseline;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f2f4ff;
 }
 
-.dc-mention:hover {
-  color: #FFFFFF;
-  background-color: #566AEA;
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
-@media (max-width: 700px) {
-  .helplist-table tr:first-child td:nth-child(1) {
-    width: 16%;
-  }
-  .helplist-table tr td:nth-child(2) {
+.muted {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.options {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.usageLine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  line-height: 1.4;
+}
+
+.expandBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.expandBtn:hover .chevron {
+  color: #fff;
+}
+
+.chevron {
+  display: inline-block;
+  width: 12px;
+  font-size: 0.78em;
+  color: #94b4fa;
+  transition: transform 0.15s ease;
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.groupCount {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.groupLink {
+  margin-left: 6px;
+  font-size: 0.84rem;
+  color: #94b4fa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.groupLink:hover {
+  color: #bfd4ff;
+}
+
+.backLink {
+  display: inline-block;
+  margin: 8px 0 4px;
+  font-size: 0.92rem;
+  color: #94b4fa;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .colAliases {
     display: none;
   }
-  .helplist-table tr:first-child td:nth-child(3) {
-    width: 42%;
+
+  .colCmd {
+    width: 26%;
   }
-  .helplist-table tr:first-child td:nth-child(4) {
-    width: 42%;
+
+  .colDesc {
+    width: 38%;
+  }
+
+  .colUsage {
+    width: 36%;
   }
 }
 
-@media (max-width: 390px) {
-  .helplist-table tr:first-child td:nth-child(1) {
-    width: 25%;
+@media (max-width: 520px) {
+  .table th,
+  .table td {
+    padding: 8px 10px;
+    font-size: 0.87rem;
   }
-  .helplist-table tr:first-child td:nth-child(3) {
-    width: 75%;
-  }
-  .helplist-table tr td:nth-child(4) {
+
+  .colUsage {
     display: none;
+  }
+
+  .colCmd {
+    width: 34%;
+    white-space: normal;
+  }
+
+  .colDesc {
+    width: 66%;
+  }
+
+  .colSlashCmd {
+    width: 38%;
+    white-space: normal;
+  }
+
+  .colSlashDesc {
+    width: 62%;
+  }
+
+  .subIndent {
+    padding-left: 18px !important;
   }
 }
