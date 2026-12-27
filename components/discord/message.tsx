@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useDiscordOptions } from './context';
 import { formatMessageTimestamp, useResolvedTimeZone } from './time';
 import styles from './Discord.module.css';
+import { DiscordImage } from './image';
 
 export function DiscordMessages({ children }: { children?: ReactNode }) {
   return <div className={styles.messages}>{children}</div>;
@@ -45,7 +46,7 @@ export function DiscordMessage({
   return (
     <div className={`${styles.message} ${interaction ? styles.messageWithInteraction : ''}`}>
       {interaction}
-      {resolvedAvatar && <img className={styles.avatar} src={resolvedAvatar} alt={resolvedAuthor} />}
+      {resolvedAvatar && <DiscordImage className={styles.avatar} src={resolvedAvatar} width={512} height={512} alt={resolvedAuthor} />}
       <div className={styles.header}>
         <span className={styles.author} style={resolvedColor ? { color: resolvedColor } : undefined}>
           {resolvedAuthor}
@@ -83,7 +84,7 @@ export function DiscordInteraction({
 
   return (
     <div className={styles.interaction}>
-      {p?.avatar && <img className={styles.interactionAvatar} src={p.avatar} alt={p.author} />}
+      {p?.avatar && <DiscordImage className={styles.interactionAvatar} src={p.avatar} width={128} height={128} alt={p.author} />}
       <span className={styles.interactionAuthor} style={p?.roleColor ? { color: p.roleColor } : undefined}>
         {p?.author ?? profile}
       </span>
@@ -127,16 +128,16 @@ export function DiscordEmbed({
       <div className={styles.embedBody}>
         {(authorIcon || authorName) && (
           <div className={styles.embedAuthor}>
-            {authorIcon && <img className={styles.embedAuthorIcon} src={authorIcon} alt={authorName ?? ''} />}
+            {authorIcon && <DiscordImage className={styles.embedAuthorIcon} src={authorIcon} width={96} height={96} alt={authorName ?? ''} />}
             <span>{authorName}</span>
           </div>
         )}
         <div>{children}</div>
       </div>
-      {thumbnail && <img className={styles.embedThumbnail} src={thumbnail} alt="" />}
+      {thumbnail && <DiscordImage className={styles.embedThumbnail} src={thumbnail} width={80} height={80} alt="" style={{ objectFit: 'contain' }} />}
       {(footerIcon || footer) && (
         <div className={styles.embedFooter}>
-          {footerIcon && <img className={styles.embedFooterIcon} src={footerIcon} alt="" />}
+          {footerIcon && <DiscordImage className={styles.embedFooterIcon} src={footerIcon} width={96} height={96} alt="" />}
           <span>{footer}</span>
         </div>
       )}

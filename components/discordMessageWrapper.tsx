@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { DiscordMessages, DiscordOptionsProvider } from '@/components/discord';
+import Image from 'next/image';
 
 import hizolloAvatar from '@/public/avatars/hizollo.png';
 import acAvatar from '@/public/avatars/ac.png';
@@ -36,7 +37,10 @@ const discordOptions = {
 
 export function DiscordMessageWrapper({ children }: { children?: ReactNode }) {
   return (
-    <DiscordOptionsProvider value={discordOptions}>
+    <DiscordOptionsProvider value={{
+      ...discordOptions,
+      renderImage: (props) => <Image {...props} />
+    }}>
       <DiscordMessages>
         {children}
       </DiscordMessages>

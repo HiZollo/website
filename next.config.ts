@@ -25,12 +25,15 @@ const nextConfig = {
     ];
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'cdn.discordapp.com',
-      },
-    ],
+    remotePatterns: [{
+      protocol: 'https',
+      hostname: 'cdn.discordapp.com',
+      pathname: '/**',
+    }, {
+      protocol: 'https',
+      hostname: 'i.ytimg.com',
+      pathname: '/**',
+    }],
   },
 };
 

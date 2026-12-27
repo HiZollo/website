@@ -11,7 +11,7 @@ function ContrubutorProfileCard({ name, nickname, avatar }: ContrubutorProfileCa
   const showNickname = nickname && nickname !== name;
   return (
     <div className={`${styles.card} ${styles.cardHover} ${styles.contributorCard}`}>
-      <Image className={styles.contributorAvatar} src={avatar} alt={name} />
+      <Image className={styles.contributorAvatar} src={avatar} width={512} height={512} alt={name} />
       <div className={styles.contributorInfo}>
         <div className={styles.contributorName} title={name}>{name}</div>
         {showNickname && (

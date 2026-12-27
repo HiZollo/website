@@ -4,6 +4,7 @@ import { Fragment, useState, type ReactNode } from 'react';
 import { useDiscordOptions, type DiscordRole } from './context';
 import { formatDiscordTimestamp, useIsMounted, useResolvedTimeZone } from './time';
 import styles from './Discord.module.css';
+import { DiscordImage } from './image';
 
 interface MentionMaps {
   roles: Record<string, DiscordRole>;
@@ -91,10 +92,12 @@ function parseInline(text: string, keyPrefix: string, maps: MentionMaps): ReactN
       out.push(<span key={k} className={styles.mention}>/{cmdName}</span>);
     } else if (emojiName && emojiId) {
       out.push(
-        <img
+        <DiscordImage
           key={k}
           className={styles.emoji}
           src={`https://cdn.discordapp.com/emojis/${emojiId}.${emojiAnimated ? 'gif' : 'webp'}?size=96`}
+          width={96}
+          height={96}
           alt={`:${emojiName}:`}
           title={`:${emojiName}:`}
         />

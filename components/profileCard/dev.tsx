@@ -21,7 +21,7 @@ function DevProfileCard({ avatar, name, nicknames, content, team }: DevProfileCa
 
   return (
     <div className={`${styles.card} ${styles.cardHover} ${styles.devCard}`}>
-      <Image className={styles.cardMedia} src={avatar} alt={name} />
+      <Image className={styles.cardMedia} src={avatar} width={512} height={512} alt={name} />
       <div className={styles.cardContent}>
         <div className={styles.cardTitle}>{name}</div>
         <div className={styles.cardSubtitle}>{nicknames}</div>

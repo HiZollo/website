@@ -45,7 +45,7 @@ class RateCard {
     return (
       <div className={styles.card} style={{ width: 345, maxWidth: '100%', flexShrink: 0 }} key={key ?? `${this.name}-rates-${this.id}`}>
         <div className={styles.cardHeader}>
-          <Image className={styles.avatar} src={this.avatar} alt={this.name} />
+          <Image className={styles.avatar} src={this.avatar} width={512} height={512} alt={this.name ?? '未知使用者'} />
           <span>{this.name}</span>
         </div>
         <div className={styles.cardContent}>
