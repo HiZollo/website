@@ -129,6 +129,32 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
   z-index: 299;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.225s ease-out, visibility 0.225s;
+}
+
+.swipeEdge {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  z-index: 298;
+}
+
+/* iOS only: swiping from the edge is Safari's own forward gesture */
+@supports (-webkit-touch-callout: none) {
+  .swipeEdge {
+    display: none;
+  }
+}
+
+/* Vertical panning stays native; horizontal moves reach the swipe handlers */
+.swipeEdge,
+.backdrop,
+.drawer {
+  touch-action: pan-y;
 }
 
 .drawer {
@@ -144,6 +170,19 @@
   overflow-y: auto;
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
   line-height: 1.6;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.225s ease-out, visibility 0.225s;
+}
+
+.drawerOpen .backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawerOpen .drawer {
+  transform: none;
+  visibility: visible;
 }
 
 .drawerItem,
