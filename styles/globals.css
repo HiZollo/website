@@ -96,6 +96,15 @@ a:hover {
   color: #C0C0C0;
 }
 
+/* :where() keeps specificity at zero, so components with their own code style win */
+:where(main :not(pre) > code) {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+}
+
 footer {
   color: white;
   background-color: black;
