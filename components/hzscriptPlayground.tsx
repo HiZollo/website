@@ -5,28 +5,37 @@ import { Compiler } from '@hizollo/hzscript';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import cardStyles from '@/styles/Cards.module.css';
 
-const compiler = new Compiler({
-  includes: {
-    core: 'code:const node=document.getElementById("hz-result-2");function _start(){if(node)node.innerText="";};function _write(text){if(node)node.innerText+=String(text);};function _end(){}',
-  },
-  disabledFunctions: ['eval'],
-});
+const TIME_LIMIT = 3000;
 
-export function HZScriptPlayground() {
+export function HZScriptPlayground({ includes }: { includes: Record<string, string> }) {
   const [code, setCode] = useState('<<< "Hello, world!"');
   const [tab, setTab] = useState(0);
   const outputRef = useRef<HTMLPreElement>(null);
 
-  const result = useMemo(() => compiler.compile(code), [code]);
+  const compiler = useMemo(() => new Compiler({ includes }), [includes]);
+  const result = useMemo(() => compiler.compile(code), [compiler, code]);
 
   useEffect(() => {
-    if (tab !== 2 || result.errorCount || !outputRef.current) return;
-    try {
-      // eslint-disable-next-line react-hooks/unsupported-syntax
-      eval(result.build.full);
-    } catch (e) {
-      outputRef.current.innerText = String(e);
-    }
+    const output = outputRef.current;
+    if (tab !== 2 || result.errorCount || !output) return;
+
+    // A worker keeps the page responsive when the program loops forever
+    const url = URL.createObjectURL(new Blob([result.build.full, '\n;postMessage(_output)'], { type: 'text/javascript' }));
+    const worker = new Worker(url);
+    const stop = () => {
+      clearTimeout(timer);
+      worker.terminate();
+      URL.revokeObjectURL(url);
+    };
+    const finish = (text: string) => {
+      output.innerText = text;
+      stop();
+    };
+    const timer = setTimeout(() => finish('你的程式超過了執行時間限制（三秒鐘），請調整你的程式'), TIME_LIMIT);
+    output.innerText = '執行中……';
+    worker.onmessage = (e: MessageEvent<string>) => finish(e.data);
+    worker.onerror = (e) => finish(e.message);
+    return stop;
   }, [tab, result]);
 
   return (
@@ -58,8 +67,9 @@ export function HZScriptPlayground() {
         <div role="tabpanel" style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap', padding: 10 }}>
           {tab === 0 && (
             <pre>
-              {result.errorMessages.textify}
-              {'\n'}編譯結束，錯誤數量：{result.errorCount}
+              {/* HTML drops a newline right after <pre>, which breaks hydration */}
+              {result.errorCount > 0 && `${result.errorMessages.textify}\n`}
+              編譯結束，錯誤數量：{result.errorCount}
             </pre>
           )}
           {tab === 1 && (

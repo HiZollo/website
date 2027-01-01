@@ -9,12 +9,11 @@ const nextConfig = {
     dstUrl: 'https://discordservers.tw/bots/584677291318312963',
     repoUrl: 'https://github.com/HiZollo/website',
   },
+  // Reads its own files through import.meta.dirname, which bundling breaks
+  serverExternalPackages: ['@hizollo/hzscript-stdlib'],
   turbopack: {
     resolveAlias: {
-      fs: { browser: './utils/empty.js' },
-      'node:fs': { browser: './utils/empty.js' },
-      worker_threads: { browser: './utils/empty.js' },
-      'node:worker_threads': { browser: './utils/empty.js' },
+      'node:child_process': { browser: './utils/empty.js' },
     },
   },
   async redirects() {
