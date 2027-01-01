@@ -10,6 +10,7 @@ import zolloAvatar from '@/public/avatars/zollo.png';
 import chocomintAvatar from '@/public/avatars/chocomint.png';
 
 const discordOptions = {
+  imageComponent: Image,
   profiles: {
     hizollo: {
       author: 'Junior HiZollo',
@@ -37,10 +38,7 @@ const discordOptions = {
 
 export function DiscordMessageWrapper({ children }: { children?: ReactNode }) {
   return (
-    <DiscordOptionsProvider value={{
-      ...discordOptions,
-      renderImage: (props) => <Image {...props} />
-    }}>
+    <DiscordOptionsProvider value={discordOptions}>
       <DiscordMessages>
         {children}
       </DiscordMessages>

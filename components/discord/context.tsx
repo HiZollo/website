@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, type CSSProperties, useContext, type ReactNode } from 'react';
+import { createContext, type ComponentType, type CSSProperties, useContext, type ReactNode } from 'react';
 
 export interface DiscordProfile {
   author: string;
@@ -21,8 +21,6 @@ export interface DiscordImageProps {
   style?: CSSProperties;
 }
 
-export type DiscordImageRenderer = (props: DiscordImageProps) => ReactNode;
-
 export type DiscordRole = string | { name: string; color?: string };
 
 export interface DiscordOptions {
@@ -31,7 +29,7 @@ export interface DiscordOptions {
   channels?: Record<string, string>;
   users?: Record<string, string>;
   timeZone?: string;
-  renderImage?: DiscordImageRenderer;
+  imageComponent?: ComponentType<DiscordImageProps>;
 }
 
 const DiscordOptionsContext = createContext<DiscordOptions>({});
