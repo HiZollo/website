@@ -34,6 +34,24 @@ const TUTORIAL_SECTIONS = [
       { href: '/tutorials/slash-help', text: '指令用法的查詢' },
     ],
   },
+  {
+    title: 'HiZollo Script 入門',
+    items: [
+      { href: '/tutorials/hzscript', text: '開始使用' },
+      { href: '/tutorials/hzscript-basics', text: '輸出與變數' },
+      { href: '/tutorials/hzscript-conditions', text: '條件' },
+      { href: '/tutorials/hzscript-loops', text: '迴圈' },
+      { href: '/tutorials/hzscript-modules', text: '模組' },
+      { href: '/tutorials/hzscript-functions', text: '自訂函式' },
+    ],
+  },
+  {
+    title: 'HiZollo Script 進階',
+    items: [
+      { href: '/tutorials/hzscript-more-loops', text: '更多迴圈' },
+      { href: '/tutorials/hzscript-more-syntax', text: '更多語法' },
+    ],
+  },
 ];
 
 export function TutorialNav() {
