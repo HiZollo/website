@@ -24,7 +24,7 @@ export default function HZScriptModules() {
         <li><code>{'>>> "Math"'}</code>：告訴電腦「我要使用 Math 這個模組」。Math 裡放的都是和數學有關的功能。</li>
         <li><code>randomInt(1, 6)</code>：使用 Math 裡一個叫做 randomInt 的功能，它會從 1 到 6 之間隨機選一個整數。</li>
       </ul>
-      <p>把程式貼到<Link href="/playground/hzscript">線上測試區</Link>試試看，每次執行的結果都可能不一樣。</p>
+      <p>點選「在測試區開啟」，多按幾次「執行」試試看，每次的結果都可能不一樣。</p>
 
       <h2>函式</h2>
       <p>

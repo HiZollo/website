@@ -1,0 +1,226 @@
+.playground {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  height: 520px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: #282a2e;
+  overflow: hidden;
+}
+
+.panel:focus-within {
+  border-color: #94b4fa;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 49px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1f2124;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.header strong {
+  flex-shrink: 0;
+}
+
+.header span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.failed {
+  color: #ff9a9a;
+}
+
+.run {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 6px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #94b4fa;
+  color: #16181d;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.run:hover {
+  background: #b0c8fc;
+}
+
+.run:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* The textarea and the highlight layer must share every text metric to stay aligned */
+.editor {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 0;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  line-height: 24px;
+  font-variant-ligatures: none;
+  tab-size: 2;
+}
+
+.gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 2ch;
+  padding: 12px 12px 12px 16px;
+  background: #282a2e;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: right;
+  user-select: none;
+}
+
+.layers {
+  display: grid;
+  min-width: max-content;
+}
+
+.highlight,
+.input {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 16px 12px 0;
+  border: none;
+  font: inherit;
+  font-variant-ligatures: inherit;
+  letter-spacing: inherit;
+  tab-size: inherit;
+  white-space: pre;
+}
+
+.highlight > div {
+  height: 24px;
+}
+
+.input {
+  /* Grow with the text before the browser scrolls to the caret, not after the highlight layer renders */
+  field-sizing: content;
+  min-width: 100%;
+  min-height: 100%;
+  background: transparent;
+  color: transparent;
+  caret-color: #fff;
+  outline: none;
+  overflow: hidden;
+  resize: none;
+}
+
+.input::selection {
+  background: rgba(148, 180, 250, 0.35);
+}
+
+.comment { color: #9aa0a8; }
+.string { color: #a5d6a0; }
+.number { color: #f0b27a; }
+.function { color: #94b4fa; }
+.operator { color: #d7a8f0; }
+
+.error {
+  text-decoration: underline wavy #ff6b6b;
+  text-underline-offset: 4px;
+}
+
+.result {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px;
+  overflow: auto;
+}
+
+.result pre {
+  margin: 0 0 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  line-height: 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.compiled {
+  margin-top: 16px;
+}
+
+.compiled summary {
+  cursor: pointer;
+}
+
+.compiled pre {
+  max-height: 320px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* Footer bar of the example's chat panel; the negative margin cancels the panel's bottom padding */
+.openLink {
+  display: block;
+  margin: 12px 0 -12px;
+  padding: 8px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.18);
+  color: #94b4fa;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.openLink:hover,
+.openLink:focus-visible {
+  background: rgba(148, 180, 250, 0.14);
+  color: #c3d5fd;
+}
+
+@media (max-width: 800px) {
+  .playground {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .editor {
+    min-height: 200px;
+    max-height: 45vh;
+    /* iOS zooms in when focusing text smaller than 16px */
+    font-size: 16px;
+  }
+
+  .result {
+    min-height: 120px;
+    max-height: 45vh;
+  }
+}
