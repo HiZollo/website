@@ -150,6 +150,60 @@
   text-underline-offset: 4px;
 }
 
+.formula {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 18px;
+  line-height: 24px;
+  font-variant-ligatures: none;
+  outline: none;
+}
+
+.formula::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.answer {
+  min-height: 48px;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.answer strong,
+.answer pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-ligatures: none;
+}
+
+.answer strong {
+  font-size: 28px;
+  line-height: 40px;
+  overflow-wrap: anywhere;
+}
+
+.answer pre {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.answer .failed {
+  position: sticky;
+  left: 0;
+}
+
+.spacer {
+  visibility: hidden;
+}
+
 .result {
   flex: 1;
   min-height: 0;

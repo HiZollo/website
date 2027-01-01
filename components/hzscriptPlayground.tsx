@@ -1,31 +1,17 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Compiler } from '@hizollo/hzscript';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { atomOneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { HzsEditor } from '@/components/hzsEditor';
 import { tokenize } from '@/utils/hzscriptTokens';
+import { useLinkedCode } from '@/utils/useLinkedCode';
 import styles from '@/styles/Playground.module.css';
 
 const TIME_LIMIT = 3000;
 const OUTPUT_LIMIT = 10000;
 const DEFAULT_CODE = '<<< "Hello, world!"';
-const HASH = '#code=';
-
-function subscribeHash(onChange: () => void) {
-  window.addEventListener('hashchange', onChange);
-  return () => window.removeEventListener('hashchange', onChange);
-}
-
-function readHash(): string | null {
-  if (!location.hash.startsWith(HASH)) return null;
-  try {
-    return decodeURIComponent(location.hash.slice(HASH.length));
-  } catch {
-    return null;
-  }
-}
 
 interface RunResult {
   output: string;
@@ -34,10 +20,7 @@ interface RunResult {
 }
 
 export function HZScriptPlayground({ includes }: { includes: Record<string, string> }) {
-  const linked = useSyncExternalStore(subscribeHash, readHash, () => null);
-  // An edit belongs to the link it started from, so opening another link replaces it
-  const [draft, setDraft] = useState<{ linked: string | null; code: string }>();
-  const code = draft && draft.linked === linked ? draft.code : linked ?? DEFAULT_CODE;
+  const { opened, code, setCode, save } = useLinkedCode(DEFAULT_CODE);
 
   const compiler = useMemo(() => new Compiler({ includes }), [includes]);
   const compiled = useMemo(() => compiler.compile(code), [compiler, code]);
@@ -47,9 +30,9 @@ export function HZScriptPlayground({ includes }: { includes: Record<string, stri
   const [result, setResult] = useState<RunResult>();
   // Until the first run, show what the page opened with, or an empty program if that does not compile
   const openedJs = useMemo(() => {
-    const opened = compiler.compile(linked ?? DEFAULT_CODE);
-    return (opened.errorCount ? compiler.compile('') : opened).build.partial;
-  }, [compiler, linked]);
+    const first = compiler.compile(opened);
+    return (first.errorCount ? compiler.compile('') : first).build.partial;
+  }, [compiler, opened]);
   const [ranJs, setRanJs] = useState<string>();
   const js = ranJs ?? openedJs;
   const stopRef = useRef<() => void>(undefined);
@@ -57,7 +40,7 @@ export function HZScriptPlayground({ includes }: { includes: Record<string, stri
 
   function run() {
     stopRef.current?.();
-    history.replaceState(null, '', HASH + encodeURIComponent(code));
+    save();
     setRanJs(errors.length ? js : compiled.build.partial);
     if (errors.length) {
       setResult({ output: compiled.errorMessages.textify, note: `程式有 ${errors.length} 個錯誤，修正後再執行一次`, failed: true });
@@ -100,7 +83,7 @@ export function HZScriptPlayground({ includes }: { includes: Record<string, stri
           </div>
           <HzsEditor
             value={code}
-            onChange={(next) => setDraft({ linked, code: next })}
+            onChange={setCode}
             onRun={run}
             tokens={tokens}
             diagnostics={errors.map((e) => e.location)}

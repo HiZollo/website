@@ -16,7 +16,7 @@ import type { CommandOptionEntry, OptionTypeName } from '@/data/commandExamples'
 import acAvatar from '@/public/avatars/ac.png';
 import hizolloAvatar from '@/public/avatars/hizollo.png';
 
-export function TutorialChat({ command, edited, children }: { command: string; edited?: boolean; children: ReactNode }) {
+export function TutorialChat({ command, edited, footer, children }: { command: string; edited?: boolean; footer?: ReactNode; children: ReactNode }) {
   const slash = command.startsWith('/');
   return (
     <DiscordMessageWrapper>
@@ -28,6 +28,7 @@ export function TutorialChat({ command, edited, children }: { command: string; e
       >
         <DiscordMarkdown>{children}</DiscordMarkdown>
       </DiscordMessage>
+      {footer}
     </DiscordMessageWrapper>
   );
 }

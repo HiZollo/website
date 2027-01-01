@@ -13,6 +13,7 @@ export default function Playground() {
       這裡提供了一些 HiZollo 的功能，讓你能夠在網頁上測試 HiZollo 的一些小功能。目前有以下可以遊玩：
       <ul>
         <li><Link href="/playground/hzscript">HiZollo Script 線上測試區</Link></li>
+        <li><Link href="/playground/calc">HiZollo 計算機</Link></li>
       </ul>
     </>
   );

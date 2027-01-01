@@ -1,7 +1,7 @@
 import { DiscordInteraction, DiscordMarkdown, DiscordMessage } from '@/components/discord';
 import { DiscordMessageWrapper } from '@/components/discordMessageWrapper';
+import { PlaygroundLink } from '@/components/playgroundLink';
 import { runHzs } from '@/utils/hzscript';
-import styles from '@/styles/Playground.module.css';
 
 export function HzsChat({ code }: { code: string }) {
   return (
@@ -10,8 +10,7 @@ export function HzsChat({ code }: { code: string }) {
       <DiscordMessage profile="hizollo" interaction={<DiscordInteraction profile="ac" reply />}>
         <DiscordMarkdown>{`\`\`\`\n${runHzs(code)}\n\`\`\``}</DiscordMarkdown>
       </DiscordMessage>
-      {/* Not next/link: with a hash that matches no element, it scrolls past the page header */}
-      <a className={styles.openLink} href={`/playground/hzscript#code=${encodeURIComponent(code)}`}>在測試區開啟 <span aria-hidden>→</span></a>
+      <PlaygroundLink path="hzscript" code={code} />
     </DiscordMessageWrapper>
   );
 }

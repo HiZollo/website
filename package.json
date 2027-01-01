@@ -9,6 +9,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@hizollo/calculator": "^1.1.1",
     "@hizollo/hzscript": "^1.11.0",
     "@hizollo/hzscript-stdlib": "github:HiZollo/HiZollo-Script-StdLib#stable",
     "discord-api-types": "^0.38.65",
