@@ -87,7 +87,7 @@ count := 0
 <<< "\n總共有 " <<< count <<< " 個質數"`} />
       </details>
       <p>
-        恭喜你完成了 HiZollo Script 的入門教學！接下來可以到<Link href="/playground/hzscript">線上測試區</Link>自由發揮，或是到<Link href="/tutorials/support-server">支援伺服器</Link>分享你的作品。<br />
+        恭喜你完成了 HiZollo Script 的入門教學！接下來可以到<Link href="/playground/hzscript">線上測試區</Link>自由發揮，或是到<Link href="/tutorials/official-server">官方伺服器</Link>分享你的作品。<br />
         如果還想學更多，可以繼續看進階的「<Link href="/tutorials/hzscript-more-loops">更多迴圈</Link>」和「<Link href="/tutorials/hzscript-more-syntax">更多語法</Link>」，不過就算不看，你也已經可以寫出很多東西了。
       </p>
     </TutorialWrap>

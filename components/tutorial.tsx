@@ -23,7 +23,7 @@ const TUTORIAL_SECTIONS = [
     title: '特殊',
     items: [
       { href: '/tutorials/hidden-commands', text: '隱藏指令' },
-      { href: '/tutorials/support-server', text: '支援伺服器' },
+      { href: '/tutorials/official-server', text: '官方伺服器' },
       { href: '/tutorials/calc', text: 'calc 的進階用法' },
     ],
   },

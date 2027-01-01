@@ -3,19 +3,19 @@ import Link from 'next/link';
 import { TutorialWrap } from '@/components/tutorial';
 
 export const metadata: Metadata = {
-  title: '使用教學：支援伺服器',
+  title: '使用教學：官方伺服器',
   description: '這裡是 HiZollo 的使用教學，如果你不知道怎麼使用 HiZollo，或是你想發揮 HiZollo 全部的功能，你一定要看這裡。',
 };
 
-export default function SupportServer() {
+export default function OfficialServer() {
   return (
     <TutorialWrap>
-      <h1>支援伺服器</h1>
-      <h2>什麼是支援伺服器</h2>
-      <p>支援伺服器就是 HiZollo 的官方伺服器「HiZollo Official」，在那裡會提供所有有關 HiZollo 的支援服務。</p>
+      <h1>官方伺服器</h1>
+      <h2>什麼是官方伺服器</h2>
+      <p>「HiZollo Official」是 HiZollo 的官方伺服器，使用上遇到問題可以在這裡尋求協助，也歡迎單純進來聊天。</p>
       <h2>加入</h2>
       <p>
-        你可以使用這個連結加入支援伺服器：<Link href="/server">https://hizollo.ddns.net/server</Link><br />
+        你可以使用這個連結加入官方伺服器：<Link href="/server">https://hizollo.ddns.net/server</Link><br />
         你也可以點擊本站右上角「相關連結」中的「官方伺服器」，同樣都會連到上方那個網址。
       </p>
       <h2>我可以在那邊做什麼</h2>
