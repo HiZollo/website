@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   env: {
     inviteUrl: 'https://discord.com/api/oauth2/authorize?client_id=584677291318312963&permissions=829811792&scope=bot%20applications.commands',
     serverUrl: 'https://discord.com/invite/xUXTrYG2MZ',
