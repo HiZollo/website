@@ -75,12 +75,14 @@ main {
   padding: 10px 70px;
 }
 
-main > h1 {
+main > h1,
+article > h1 {
   font-size: 40px;
   line-height: 60px;
 }
 
-main > h2 {
+main > h2,
+article > h2 {
   font-size: 27px;
   line-height: 40px;
 }

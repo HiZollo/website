@@ -168,10 +168,15 @@ function parseBlock(text: string, keyPrefix: string, maps: MentionMaps): ReactNo
       const line = lines[li];
       const lk = `${bk}-l${li}`;
 
-      if (/^[-*] /.test(line)) {
+      if (/^ *[-*] /.test(line)) {
         const items: ReactNode[] = [];
-        while (li < lines.length && /^[-*] /.test(lines[li])) {
-          items.push(<li key={`${bk}-ul-${li}`}>{parseInline(lines[li].slice(2), `${bk}-ul-${li}`, maps)}</li>);
+        while (li < lines.length && /^ *[-*] /.test(lines[li])) {
+          const indent = lines[li].search(/[-*]/);
+          items.push(
+            <li key={`${bk}-ul-${li}`} style={indent ? { marginLeft: `${indent * 0.6}em`, listStyleType: 'circle' } : undefined}>
+              {parseInline(lines[li].slice(indent + 2), `${bk}-ul-${li}`, maps)}
+            </li>
+          );
           li++;
         }
         out.push(<ul key={lk} className={styles.list}>{items}</ul>);

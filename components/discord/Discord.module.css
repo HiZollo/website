@@ -391,6 +391,128 @@
   cursor: not-allowed;
 }
 
+.select {
+  max-width: 400px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #1e1f22;
+  color: #949ba4;
+  font-size: 14px;
+}
+
+.select::after {
+  content: '▾';
+  float: right;
+}
+
+.commandInput {
+  margin: 0 16px;
+}
+
+.suggestions {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #2b2d31;
+}
+
+.suggestionsTitle {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b5bac1;
+}
+
+.suggestion {
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+.suggestionsTitle + .suggestion {
+  background: #35373c;
+}
+
+.suggestionMore {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #949ba4;
+}
+
+.suggestionDescription {
+  font-size: 13px;
+  color: #b5bac1;
+}
+
+.inputBox {
+  border-radius: 8px;
+  background: #383a40;
+  overflow: hidden;
+}
+
+.inputHint {
+  padding: 6px 16px;
+  background: #2b2d31;
+  font-size: 14px;
+  color: #949ba4;
+}
+
+.inputHint strong {
+  margin-right: 8px;
+  color: #dbdee1;
+}
+
+.inputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+}
+
+.inputAvatar {
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+.inputRow::after {
+  content: '';
+  height: 20px;
+  border-left: 1px solid #dbdee1;
+}
+
+.inputRow:has(.optionActive)::after {
+  content: none;
+}
+
+.option {
+  display: inline-flex;
+  border: 1px solid #1e1f22;
+  border-radius: 4px;
+  background: #1e1f22;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.option > span {
+  padding: 0 7px;
+}
+
+.suggestion .option {
+  margin-left: 6px;
+}
+
+.optionActive {
+  border-color: #5c8fd6;
+}
+
+.optionValue {
+  background: #404249;
+}
+
 @media (max-width: 600px) {
   .embed {
     grid-template-columns: 1fr;
@@ -399,5 +521,9 @@
 
   .embedFields {
     grid-template-columns: 1fr;
+  }
+
+  .embedFields > span {
+    display: none;
   }
 }

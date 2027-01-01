@@ -206,38 +206,34 @@
   line-height: 1.25;
 }
 
-.tutorialArticle {
-  max-width: 820px;
-  margin-inline: auto;
-  line-height: 1.8;
+.tutorialLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 48px;
+  align-items: start;
 }
 
-.tutorialFigure {
-  margin: 24px auto;
-  text-align: center;
+.tutorialLayout .tutorialNav {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
-.tutorialImage {
-  display: block;
-  margin-inline: auto;
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
-}
+@media (max-width: 899px) {
+  .tutorialLayout {
+    display: block;
+  }
 
-.tutorialCaption {
-  margin-top: 6px;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.65);
-  line-height: 1.4;
+  .tutorialLayout .tutorialNav {
+    position: static;
+    max-height: none;
+  }
 }
 
 .tutorialNav {
-  max-width: 820px;
-  margin: 40px auto 0;
+  margin-top: 24px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(0, 0, 0, 0.28);

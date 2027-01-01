@@ -16,5 +16,8 @@ export {
   DiscordEmbedField,
   DiscordButtons,
   DiscordButton,
+  DiscordSelect,
+  DiscordCommandInput,
+  DiscordOption,
   type DiscordMessageProps,
 } from './message';

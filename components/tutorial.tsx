@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image, { type StaticImageData } from 'next/image';
 import React from 'react';
 import styles from '@/styles/Cards.module.css';
 
@@ -15,7 +14,7 @@ const TUTORIAL_SECTIONS = [
   {
     title: '進階',
     items: [
-      { href: '/tutorials/subcommands', text: '指令群' },
+      { href: '/tutorials/subcommands', text: '指令群組' },
       { href: '/tutorials/command-aliases', text: '指令別名' },
       { href: '/tutorials/subcommand-shortcuts', text: '群組指令捷徑' },
     ],
@@ -63,27 +62,11 @@ export function TutorialNav() {
   );
 }
 
-interface TutorialImageProps {
-  src: StaticImageData | string;
-  alt: string;
-  height?: number;
-}
-
-export function TutorialImage({ src, alt, height }: TutorialImageProps) {
-  return (
-    <figure className={styles.tutorialFigure}>
-      <Image
-        src={src}
-        alt={alt}
-        width={560}
-        height={height ?? 320}
-        className={styles.tutorialImage}
-      />
-      <figcaption className={styles.tutorialCaption}>{alt}</figcaption>
-    </figure>
-  );
-}
-
 export function TutorialWrap({ children }: { children?: React.ReactNode }) {
-  return <article className={styles.tutorialArticle}>{children}</article>;
+  return (
+    <div className={styles.tutorialLayout}>
+      <article>{children}</article>
+      <TutorialNav />
+    </div>
+  );
 }

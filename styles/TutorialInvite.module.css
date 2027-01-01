@@ -1,0 +1,94 @@
+.dialog {
+  max-width: 400px;
+  margin: 12px auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #2b2d31;
+  color: #dbdee1;
+}
+
+.body {
+  padding: 24px 20px;
+}
+
+.body small {
+  display: block;
+  color: #949ba4;
+}
+
+.avatars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  color: #4e5058;
+}
+
+.avatars img {
+  border-radius: 50%;
+}
+
+.title {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.title strong {
+  font-size: 20px;
+  color: #fff;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #3f4147;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b5bac1;
+}
+
+.link {
+  color: #00a8fc;
+}
+
+.link:hover {
+  color: #00a8fc;
+  text-decoration: underline;
+}
+
+.yes,
+.no,
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: #248046;
+  vertical-align: middle;
+}
+
+.no {
+  background: #80848e;
+}
+
+.checkbox {
+  border-radius: 4px;
+  background: #5865f2;
+}
+
+.permissions {
+  display: grid;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #232428;
+}

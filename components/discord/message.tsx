@@ -192,3 +192,60 @@ export function DiscordButton({
     </button>
   );
 }
+
+export function DiscordSelect({ children }: { children?: ReactNode }) {
+  return <div className={styles.select}>{children}</div>;
+}
+
+export function DiscordCommandInput({
+  title,
+  items,
+  hint,
+  profile,
+  children,
+}: {
+  title?: string;
+  items?: { name: string; options?: string[]; more?: string; description?: string }[];
+  hint?: { name: string; description: string };
+  profile?: string;
+  children?: ReactNode;
+}) {
+  const { profiles = {} } = useDiscordOptions();
+  const p = profile ? profiles[profile] : undefined;
+
+  return (
+    <div className={styles.commandInput}>
+      {items && (
+        <div className={styles.suggestions}>
+          <div className={styles.suggestionsTitle}>{title}</div>
+          {items.map((item) => (
+            <div key={item.name} className={styles.suggestion}>
+              <div>
+                {item.name}
+                {item.options?.map((option) => <DiscordOption key={option} name={option} />)}
+                {item.more && <span className={styles.suggestionMore}>{item.more}</span>}
+              </div>
+              {item.description && <div className={styles.suggestionDescription}>{item.description}</div>}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className={styles.inputBox}>
+        {hint && <div className={styles.inputHint}><strong>{hint.name}</strong>{hint.description}</div>}
+        <div className={styles.inputRow}>
+          {p?.avatar && <DiscordImage className={styles.inputAvatar} src={p.avatar} width={128} height={128} alt="" />}
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function DiscordOption({ name, value, active }: { name: string; value?: string; active?: boolean }) {
+  return (
+    <span className={`${styles.option} ${active ? styles.optionActive : ''}`}>
+      <span>{name}</span>
+      {(value || active) && <span className={styles.optionValue}>{value}</span>}
+    </span>
+  );
+}
