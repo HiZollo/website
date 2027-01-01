@@ -96,10 +96,6 @@ a:hover {
   color: #C0C0C0;
 }
 
-.discord-embed-footer {
-  color: white !important;
-}
-
 footer {
   color: white;
   background-color: black;
@@ -130,17 +126,8 @@ footer a:hover {
   font-size: 24px;
 }
 
-.d-emoji {
-  height: 24px;
-  transform: translateY(5px);
-}
-
 @media (max-width: 500px) {
   main {
     padding: 10px 10px;
   }
-}
-
-.discord-embed-field-title {
-  color: white !important;
 }
