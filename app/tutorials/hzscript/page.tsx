@@ -52,7 +52,7 @@ export default function HZScript() {
 
       <h2>一些小限制</h2>
       <ul>
-        <li>程式最多執行 3 秒，超過就會被中止。在<Link href="/tutorials/support-server">支援伺服器</Link>裡則可以執行 1 分鐘。</li>
+        <li>程式最多執行 3 秒，超過就會被中止。在<Link href="/tutorials/support-server">支援伺服器</Link>裡則可以執行 15 秒。</li>
         <li>如果顯示的內容太長，只會留下最後 1000 個字。</li>
         <li>在 Discord 上傳送程式時，推薦在程式的前後各加上一行 <code>```</code>，避免某些符號被 Discord 當成文字格式。</li>
       </ul>
