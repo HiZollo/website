@@ -94,18 +94,13 @@ export function SlashInput({
 const HELP_TITLE = 'HiZollo 的幫助中心';
 const HELP_FOOTER = '使用指令時不須連同 [] 或 <> 一起輸入';
 
-// Same order as the CommandType enum of the bot. Network has no public command, so commands.json leaves it out.
-const HELP_CATEGORIES = [
-  'Fun', 'Utility', 'SinglePlayerGame', 'MultiPlayerGame', 'Information', 'CommandGroup', 'Contact', 'Network', 'Miscellaneous',
-].map((id) => COMMAND_CATEGORIES.find((c) => c.id === id) ?? { id, title: '聯絡網', description: '查看 HiZollo 聯絡網的相關功能' });
-
 export function HelpOverview() {
   return (
     <>
       <HiZolloEmbed title={HELP_TITLE} footer={HELP_FOOTER}>
         <DiscordMarkdown>以下是我的指令列表，你可以使用 `z!help 指令名稱` 或 `/help 指令名稱` 來查看特定指令的使用方法</DiscordMarkdown>
         <DiscordEmbedFields>
-          {HELP_CATEGORIES.map((c, i) => (
+          {COMMAND_CATEGORIES.map((c, i) => (
             <Fragment key={c.id}>
               {/* The bot puts a blank field in the middle of each row, so only two columns show */}
               {i % 2 === 1 && <span />}
