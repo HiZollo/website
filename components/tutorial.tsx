@@ -24,7 +24,7 @@ const TUTORIAL_SECTIONS = [
     items: [
       { href: '/tutorials/hidden-commands', text: '隱藏指令' },
       { href: '/tutorials/support-server', text: '支援伺服器' },
-      { href: '/tutorials/hzscript', text: 'HiZollo Script' },
+      { href: '/tutorials/calc', text: 'calc 的進階用法' },
     ],
   },
   {
