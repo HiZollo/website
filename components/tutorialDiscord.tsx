@@ -57,7 +57,7 @@ function findCommand(path: string) {
 }
 
 export function SlashPicker(props: ComponentProps<typeof DiscordCommandInput>) {
-  return <DiscordMessageWrapper><DiscordCommandInput {...props} /></DiscordMessageWrapper>;
+  return <DiscordMessageWrapper><DiscordCommandInput profile="hizollo" {...props} /></DiscordMessageWrapper>;
 }
 
 export function SlashInput({
@@ -67,27 +67,26 @@ export function SlashInput({
   suggestions,
 }: {
   command: string;
-  values?: Record<string, string>;
+  values?: Record<string, ReactNode>;
   active?: string;
   suggestions?: string[];
 }) {
   const { command } = findCommand(path);
   const options = command.options ?? [];
   const option = options.find((o) => o.name === active);
-  const names = suggestions ?? option?.choices?.map((c) => c.name);
   const shown = options.filter((o) => o.name === active || o.name in values);
-  const rest = options.length - shown.length;
+  const rest = active ? [] : options.filter((o) => !shown.includes(o));
+  const items = suggestions?.map((name) => ({ name })) ?? option?.choices?.map(({ name }) => ({ name })) ?? rest.map(({ name, description }) => ({ name, description }));
 
   return (
     <SlashPicker
-      profile="hizollo"
       title="設定"
-      items={names?.map((name) => ({ name }))}
+      items={items.length ? items : undefined}
       hint={option ?? { name: `/${path}`, description: command.description }}
     >
       <strong>/{path}</strong>
       {shown.map((o) => <DiscordOption key={o.name} name={o.name} value={values[o.name]} active={o.name === active} />)}
-      {!active && rest > 0 && <small>還有其他 {rest} 個選項</small>}
+      {rest.length > 0 && <small>還有其他 {rest.length} 個</small>}
     </SlashPicker>
   );
 }

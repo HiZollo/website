@@ -28,15 +28,19 @@ function DiscordTimestamp({ unix, style = 'f', timeZone }: { unix: number; style
 
 function DiscordSpoiler({ children }: { children: ReactNode }) {
   const [revealed, setRevealed] = useState(false);
+  // tabIndex -1 keeps keyboard focus in place after revealing
+  if (revealed) return <span className={`${styles.spoiler} ${styles.spoilerRevealed}`} tabIndex={-1}>{children}</span>;
   return (
     <span
-      className={`${styles.spoiler} ${revealed ? styles.spoilerRevealed : ''}`}
+      className={styles.spoiler}
       onClick={() => setRevealed(true)}
       role="button"
       tabIndex={0}
       aria-label="顯示劇透內容"
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') setRevealed(true);
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        setRevealed(true);
       }}
     >
       {children}
@@ -46,7 +50,7 @@ function DiscordSpoiler({ children }: { children: ReactNode }) {
 
 // Source pattern without /g; instantiated per call so recursive parseInline never clobbers lastIndex
 const INLINE_SOURCE =
-  /(`[^`]+`)|<t:(-?\d+)(?::([tTdDfFR]))?>|<\/([a-zA-Z0-9 _-]+):(\d+)>|<(a?):(\w+):(\d+)>|<@&(\d+)>|<@!?(\d+)>|\\?<#(\d+)>|(@everyone|@here)|\[([^\]]+)\]\(<?(https?:\/\/[^\s>)]+)>?\)|<(https?:\/\/[^>]+)>|(https?:\/\/[^\s<>"')）\]】，。、；：！？「」『』《》“”‘’]+)|(\|\|[\s\S]+?\|\|)|(\*\*\*[^*]+\*\*\*)|(\*\*[^*]+\*\*)|(__[^_]+__)|(~~[^~]+~~)|(\*[^*\n]+\*)|(_[^_\n]+_)/.source;
+  /(`[^`]+`)|<t:(-?\d+)(?::([tTdDfFR]))?>|<\/([a-zA-Z0-9 _-]+):(\d+)>|<(a?):(\w+):(\d+)>|<@&(\d+)>|<@!?(\d+)>|\\?<#(\d+)>|(@everyone|@here)|\[([^\]]+)\]\(<?(https?:\/\/[^\s>)]+)>?\)|<(https?:\/\/[^>]+)>|(https?:\/\/[^\s<>"')）\]】，。、；：！？「」『』《》“”‘’]+)|(\|\|[\s\S]+?\|\|)|(\*\*\*[^*]+\*\*\*)|(\*\*[^*]+\*\*)|(__[^_]+__)|(~~[^~]+~~)|(\*[^*\n]+\*)|(_[^_\n]+_\b)/.source;
 
 function parseInline(text: string, keyPrefix: string, maps: MentionMaps): ReactNode[] {
   const out: ReactNode[] = [];
@@ -215,22 +219,18 @@ function parseBlock(text: string, keyPrefix: string, maps: MentionMaps): ReactNo
 }
 
 export function DiscordMarkdown({
-  roles,
-  channels,
   users,
   timeZone,
   children,
 }: {
-  roles?: Record<string, DiscordRole>;
-  channels?: Record<string, string>;
   users?: Record<string, string>;
   timeZone?: string;
   children?: ReactNode;
 }) {
   const ctx = useDiscordOptions();
   const maps: MentionMaps = {
-    roles: { ...ctx.roles, ...roles },
-    channels: { ...ctx.channels, ...channels },
+    roles: ctx.roles ?? {},
+    channels: ctx.channels ?? {},
     users: { ...ctx.users, ...users },
     timeZone: timeZone ?? ctx.timeZone,
   };

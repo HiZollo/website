@@ -25,6 +25,7 @@ const discordOptions = {
     },
     zollo: {
       author: 'Zollo757347',
+      username: 'zollo757347',
       avatar: zolloAvatar.src,
       roleColor: '#65C87A',
     },

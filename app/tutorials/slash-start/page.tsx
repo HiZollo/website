@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { DiscordMention } from '@/components/discord';
 import { TutorialWrap } from '@/components/tutorial';
 import { SlashInput, SlashPicker, TutorialChat } from '@/components/tutorialDiscord';
 
@@ -7,6 +8,8 @@ export const metadata: Metadata = {
   title: '使用教學：開始使用斜線指令',
   description: '這裡是 HiZollo 的使用教學，如果你不知道怎麼使用 HiZollo，或是你想發揮 HiZollo 全部的功能，你一定要看這裡。',
 };
+
+const target = <DiscordMention profile="zollo" tooltip />;
 
 export default function SlashStart() {
   return (
@@ -60,11 +63,11 @@ export default function SlashStart() {
       </p>
       <SlashInput command="throwball" active="目標" />
       <p>填完之後按下 Enter 或 Tab，游標就會移到選項外面：</p>
-      <SlashInput command="throwball" values={{ 目標: '@Zollo757347' }} />
+      <SlashInput command="throwball" values={{ 目標: target }} />
       <p>剩餘的選項通通都是選填，有需要再填即可。本例中我們填入球種，這個選項只能從列出來的項目中選擇：</p>
-      <SlashInput command="throwball" values={{ 目標: '@Zollo757347' }} active="球種" />
+      <SlashInput command="throwball" values={{ 目標: target }} active="球種" />
       <p>選好之後就會像這樣：</p>
-      <SlashInput command="throwball" values={{ 目標: '@Zollo757347', 球種: '巧克力球' }} />
+      <SlashInput command="throwball" values={{ 目標: target, 球種: '巧克力球' }} />
       <p>接下來只要送出，即可執行此指令！</p>
       <TutorialChat command="/throwball">你把一顆巧克力球往 Zollo757347 身上丟……</TutorialChat>
       <p>這麼一來，你也學會執行帶有參數的斜線指令了。</p>

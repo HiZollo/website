@@ -132,6 +132,7 @@
 }
 
 .mention {
+  position: relative;
   display: inline-block;
   padding: 0 2px;
   border-radius: 3px;
@@ -196,6 +197,10 @@
 
 .timestampChip::after {
   content: attr(data-tooltip);
+}
+
+.timestampChip::after,
+.mentionTooltip {
   position: absolute;
   bottom: calc(100% + 6px);
   left: 50%;
@@ -217,9 +222,39 @@
 }
 
 .timestampChip:hover::after,
-.timestampChip:focus-visible::after {
+.timestampChip:focus-visible::after,
+.mention:hover .mentionTooltip,
+.mention:focus-visible .mentionTooltip {
   opacity: 1;
   visibility: visible;
+}
+
+.mentionTooltip {
+  bottom: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #35373c;
+  border-radius: 8px;
+}
+
+.mentionTooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: solid #35373c;
+  border-width: 0 1px 1px 0;
+  background: #111214;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mentionTooltip img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
 }
 
 .list {
@@ -426,8 +461,22 @@
 }
 
 .suggestion {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   padding: 5px 8px;
   border-radius: 4px;
+}
+
+.suggestionAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.suggestionBody {
+  flex: 1;
+  min-width: 0;
 }
 
 .suggestionsTitle + .suggestion {
@@ -435,9 +484,15 @@
 }
 
 .suggestionMore {
+  display: inline-block;
   margin-left: 8px;
   font-size: 14px;
   color: #949ba4;
+}
+
+.option + .suggestionMore {
+  padding-left: 8px;
+  border-left: 1px solid #4e5058;
 }
 
 .suggestionDescription {
@@ -448,11 +503,11 @@
 .inputBox {
   border-radius: 8px;
   background: #383a40;
-  overflow: hidden;
 }
 
 .inputHint {
   padding: 6px 16px;
+  border-radius: 8px 8px 0 0;
   background: #2b2d31;
   font-size: 14px;
   color: #949ba4;
@@ -484,6 +539,12 @@
   border-left: 1px solid #dbdee1;
 }
 
+/* Sits after the caret */
+.inputRow small {
+  order: 1;
+  color: #949ba4;
+}
+
 .inputRow:has(.optionActive)::after {
   content: none;
 }
@@ -494,7 +555,6 @@
   border-radius: 4px;
   background: #1e1f22;
   font-size: 14px;
-  overflow: hidden;
 }
 
 .option > span {
@@ -510,10 +570,16 @@
 }
 
 .optionValue {
+  border-radius: 0 3px 3px 0;
   background: #404249;
 }
 
 @media (max-width: 600px) {
+  /* Bot name */
+  .suggestionAvatar ~ .suggestionDescription {
+    display: none;
+  }
+
   .embed {
     grid-template-columns: 1fr;
     max-width: 100%;

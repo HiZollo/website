@@ -16,12 +16,7 @@ export function useIsMounted(): boolean {
 // Normalize ICU thin/narrow/NBSP spaces (Node vs browser) so SSR and client match
 export const normalizeSpaces = (s: string) => s.replace(/[\u00a0\u2009\u202f]/g, ' ');
 
-export function resolveTimeZone(timeZone?: string): string {
-  return timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
-}
-
-export function formatMessageTimestamp(ts?: string, timeZone?: string): string {
-  if (!ts) return '';
+export function formatMessageTimestamp(ts: string, timeZone: string): string {
   const num = Number(ts);
   const date = Number.isFinite(num) ? new Date(num) : new Date(ts);
   if (Number.isNaN(date.getTime())) return ts;
@@ -32,7 +27,7 @@ export function formatMessageTimestamp(ts?: string, timeZone?: string): string {
       day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
-      timeZone: resolveTimeZone(timeZone),
+      timeZone,
     })
   );
 }
@@ -49,10 +44,9 @@ export function formatRelativeTime(date: Date): string {
   return rtf.format(Math.round(diffSec / 31536000), 'year');
 }
 
-export function formatDiscordTimestamp(unix: number, style = 'f', timeZone?: string): { label: string; title: string } | null {
+export function formatDiscordTimestamp(unix: number, style: string, timeZone: string): { label: string; title: string } | null {
   const date = new Date(unix * 1000);
   if (Number.isNaN(date.getTime())) return null;
-  const tz = resolveTimeZone(timeZone);
 
   const title = normalizeSpaces(
     date.toLocaleString('zh-TW', {
@@ -63,23 +57,23 @@ export function formatDiscordTimestamp(unix: number, style = 'f', timeZone?: str
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
-      timeZone: tz,
+      timeZone,
     })
   );
 
   let label = title;
   switch (style) {
     case 't':
-      label = date.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', timeZone: tz });
+      label = date.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', timeZone });
       break;
     case 'T':
-      label = date.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: tz });
+      label = date.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone });
       break;
     case 'd':
-      label = date.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz });
+      label = date.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone });
       break;
     case 'D':
-      label = date.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', timeZone: tz });
+      label = date.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', timeZone });
       break;
     case 'F':
       label = title;
@@ -95,7 +89,7 @@ export function formatDiscordTimestamp(unix: number, style = 'f', timeZone?: str
         day: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
-        timeZone: tz,
+        timeZone,
       });
       break;
   }

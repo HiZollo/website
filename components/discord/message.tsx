@@ -100,10 +100,20 @@ export function DiscordInteraction({
   );
 }
 
-export function DiscordMention({ profile, children }: { profile?: string; children?: ReactNode }) {
+export function DiscordMention({ profile, tooltip, children }: { profile?: string; tooltip?: boolean; children?: ReactNode }) {
   const { profiles = {} } = useDiscordOptions();
-  const name = children ?? (profile ? profiles[profile]?.author ?? profile : '');
-  return <span className={styles.mention}>@{name}</span>;
+  const p = profile ? profiles[profile] : undefined;
+  return (
+    <span className={styles.mention} tabIndex={tooltip ? 0 : undefined}>
+      @{children ?? p?.author ?? profile}
+      {tooltip && p && (
+        <span className={styles.mentionTooltip}>
+          <DiscordImage src={p.avatar} width={128} height={128} alt="" />
+          {p.username ?? p.author}
+        </span>
+      )}
+    </span>
+  );
 }
 
 export function DiscordEmbed({
@@ -220,12 +230,17 @@ export function DiscordCommandInput({
           <div className={styles.suggestionsTitle}>{title}</div>
           {items.map((item) => (
             <div key={item.name} className={styles.suggestion}>
-              <div>
-                {item.name}
-                {item.options?.map((option) => <DiscordOption key={option} name={option} />)}
-                {item.more && <span className={styles.suggestionMore}>{item.more}</span>}
+              {/* Without a hint no command is picked yet, so the items are commands rather than options */}
+              {!hint && p && <DiscordImage className={styles.suggestionAvatar} src={p.avatar} width={128} height={128} alt="" />}
+              <div className={styles.suggestionBody}>
+                <div>
+                  {item.name}
+                  {item.options?.map((option) => <DiscordOption key={option} name={option} />)}
+                  {item.more && <span className={styles.suggestionMore}>{item.more}</span>}
+                </div>
+                {!hint && <div className={styles.suggestionDescription}>{item.description}</div>}
               </div>
-              {item.description && <div className={styles.suggestionDescription}>{item.description}</div>}
+              <div className={styles.suggestionDescription}>{hint ? item.description : p?.author}</div>
             </div>
           ))}
         </div>
@@ -233,7 +248,7 @@ export function DiscordCommandInput({
       <div className={styles.inputBox}>
         {hint && <div className={styles.inputHint}><strong>{hint.name}</strong>{hint.description}</div>}
         <div className={styles.inputRow}>
-          {p?.avatar && <DiscordImage className={styles.inputAvatar} src={p.avatar} width={128} height={128} alt="" />}
+          {hint && p && <DiscordImage className={styles.inputAvatar} src={p.avatar} width={128} height={128} alt="" />}
           {children}
         </div>
       </div>
@@ -241,7 +256,7 @@ export function DiscordCommandInput({
   );
 }
 
-export function DiscordOption({ name, value, active }: { name: string; value?: string; active?: boolean }) {
+export function DiscordOption({ name, value, active }: { name: string; value?: ReactNode; active?: boolean }) {
   return (
     <span className={`${styles.option} ${active ? styles.optionActive : ''}`}>
       <span>{name}</span>

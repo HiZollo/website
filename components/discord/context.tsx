@@ -4,6 +4,7 @@ import { createContext, type ComponentType, type CSSProperties, useContext, type
 
 export interface DiscordProfile {
   author: string;
+  username?: string;
   avatar: string;
   roleColor?: string;
   bot?: boolean;
